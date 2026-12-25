@@ -3964,7 +3964,7 @@ dependencies = [
 
 [[package]]
 name = "zakura-state"
-version = "22.0.0"
+version = "23.0.0"
 dependencies = [
  "blake2b_simd",
  "chrono",
@@ -3973,6 +3973,7 @@ dependencies = [
  "futures",
  "getset",
  "hex",
+ "incrementalmerkletree",
  "indexmap",
  "insta",
  "itertools 0.14.0",

@@ -1,6 +1,6 @@
 [package]
 name = "zakura-state"
-version = "22.0.0"
+version = "23.0.0"
 authors.workspace = true
 description = "State contextual verification and storage code for the Zakura node. Internal crate, published to support cargo install zakura"
 license.workspace = true
@@ -108,6 +108,7 @@ proptest-derive = { workspace = true }
 rand_10 = { workspace = true }
 
 halo2 = { workspace = true }
+incrementalmerkletree = { workspace = true }
 orchard = { workspace = true }
 
 tokio = { workspace = true, features = ["fs", "io-std", "io-util", "macros", "net", "process", "rt-multi-thread", "signal", "sync", "test-util", "time"] }
