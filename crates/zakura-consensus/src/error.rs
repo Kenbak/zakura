@@ -260,6 +260,10 @@ pub enum TransactionError {
         freeze_height: block::Height,
     },
 
+    /// A transaction has Orchard Actions, but post-quantum recovery is active at its height.
+    #[error("transaction has Orchard actions, but only recovery can spend Orchard notes now")]
+    OrchardAfterRecoveryActivation,
+
     #[error("could not calculate the transaction fee")]
     IncorrectFee,
 
@@ -607,6 +611,9 @@ impl TransactionError {
             Self::FrozenShieldedPool { .. } => {
                 BodyVerificationClass::Retryable(TransientBodyFailureKind::VerifierUnavailable)
             }
+            Self::OrchardAfterRecoveryActivation => {
+                consensus("transaction.orchard_after_recovery_activation")
+            }
             Self::IncorrectFee => consensus("transaction.incorrect_fee"),
             Self::DuplicateTransparentSpend(_) => {
                 consensus("transaction.duplicate_transparent_spend")
@@ -734,6 +741,7 @@ impl TransactionError {
             | DisabledAddToSproutPool
             | DisabledAddToOrchardPool
             | DisabledAddToSaplingPool
+            | OrchardAfterRecoveryActivation
             | NotEnoughFlags
             | NotEnoughIronwoodFlags
             | OrchardHasEnableCrossAddress
